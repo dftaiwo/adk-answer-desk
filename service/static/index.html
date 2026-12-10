@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harborline answer desk</title>
+<style>
+  :root {
+    --ink: #14213d; --ink2: #44506a; --line: #dfe3ea; --bg: #f5f6f8;
+    --brand: #c2571a; --brand-soft: #fbeee6; --card: #fff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font: 15px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--ink); background: var(--bg);
+  }
+  header {
+    display: flex; align-items: center; gap: 12px; padding: 14px 28px;
+    background: var(--ink); color: #fff;
+  }
+  header .mark {
+    width: 26px; height: 18px; border-radius: 3px; background: var(--brand);
+    box-shadow: 8px 6px 0 -2px #e9a37b;
+  }
+  header h1 { font-size: 17px; margin: 0; font-weight: 600; }
+  header span { color: #aab4c8; font-size: 13px; margin-left: auto; }
+  main {
+    display: grid; grid-template-columns: 1fr 340px; gap: 20px;
+    padding: 22px 28px; max-width: 1360px;
+  }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px;
+  }
+  label { font-size: 12px; font-weight: 600; color: var(--ink2);
+          text-transform: uppercase; letter-spacing: .04em; }
+  textarea {
+    width: 100%; margin: 6px 0 12px; padding: 10px 12px; font: inherit;
+    border: 1px solid var(--line); border-radius: 8px; resize: vertical;
+  }
+  .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .formats { display: flex; border: 1px solid var(--line); border-radius: 8px;
+             overflow: hidden; }
+  .formats input { display: none; }
+  .formats label {
+    padding: 7px 14px; cursor: pointer; text-transform: none; font-size: 14px;
+    letter-spacing: 0; color: var(--ink); border-right: 1px solid var(--line);
+  }
+  .formats label:last-of-type { border-right: 0; }
+  .formats input:checked + label { background: var(--brand-soft);
+                                   color: var(--brand); }
+  button {
+    margin-left: auto; padding: 8px 20px; border: 0; border-radius: 8px;
+    background: var(--brand); color: #fff; font: 600 14px/1 inherit;
+    cursor: pointer;
+  }
+  button:disabled { opacity: .6; cursor: wait; }
+  #answer { margin-top: 18px; min-height: 120px; }
+  #answer table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  #answer th, #answer td { border-bottom: 1px solid var(--line);
+                           padding: 7px 8px; text-align: left; }
+  #answer td { white-space: nowrap; }
+  #answer th { background: #f0f2f6; font-weight: 600; }
+  #answer pre { background: #0f1729; color: #dbe4f3; padding: 14px;
+                border-radius: 8px; overflow: auto; font-size: 12.5px; }
+  #answer .email { white-space: pre-wrap; font-family: Georgia, serif;
+                   font-size: 15px; }
+  .muted { color: var(--ink2); }
+  aside h2 { font-size: 13px; margin: 0 0 10px; color: var(--ink2);
+             text-transform: uppercase; letter-spacing: .04em; }
+  .stat { display: flex; justify-content: space-between; padding: 6px 0;
+          border-bottom: 1px dashed var(--line); font-size: 14px; }
+  .stat b { font-variant-numeric: tabular-nums; }
+  .pill { display: inline-block; padding: 1px 10px; border-radius: 99px;
+          background: var(--brand-soft); color: var(--brand); font-weight: 600; }
+  ol { padding-left: 20px; margin: 10px 0 0; font: 11.5px/1.5 ui-monospace,
+       Menlo, monospace; color: var(--ink2); }
+  ol li { margin-bottom: 5px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<header>
+  <div class="mark"></div>
+  <h1>Harborline answer desk</h1>
+  <span>Fictional company · synthetic data</span>
+</header>
+<main>
+  <section class="card">
+    <label for="q">Question</label>
+    <textarea id="q" rows="2">Which of our Lagos-bound containers are at risk of demurrage this week?</textarea>
+    <div class="row">
+      <div class="formats" id="formats">
+        <input type="radio" name="f" id="f-auto" value="auto" checked><label for="f-auto">Auto</label>
+        <input type="radio" name="f" id="f-table" value="table"><label for="f-table">Table</label>
+        <input type="radio" name="f" id="f-brief" value="brief"><label for="f-brief">Brief</label>
+        <input type="radio" name="f" id="f-email" value="email"><label for="f-email">Email</label>
+        <input type="radio" name="f" id="f-json" value="json"><label for="f-json">JSON</label>
+      </div>
+      <button id="ask">Ask</button>
+    </div>
+    <div id="answer" class="muted">Ask a question to see the answer here.</div>
+  </section>
+  <aside class="card">
+    <h2>How this was answered</h2>
+    <div id="trace" class="muted">Nothing yet.</div>
+  </aside>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  $("ask").onclick = async () => {
+    const format = document.querySelector("input[name=f]:checked").value;
+    $("ask").disabled = true;
+    $("answer").className = "muted";
+    $("answer").textContent = "Calling the APIs…";
+    try {
+      const resp = await fetch("/ask", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({question: $("q").value, format}),
+      });
+      const r = await resp.json();
+      $("answer").className = "done";
+      if (typeof r.answer === "object") {
+        $("answer").innerHTML = "";
+        const pre = document.createElement("pre");
+        pre.textContent = JSON.stringify(r.answer, null, 2);
+        $("answer").append(pre);
+      } else if (r.format === "email") {
+        $("answer").innerHTML = "";
+        const div = document.createElement("div");
+        div.className = "email";
+        div.textContent = r.answer;
+        $("answer").append(div);
+      } else {
+        $("answer").innerHTML = r.answer_html;
+      }
+      const calls = r.tool_calls.map((c) => {
+        const li = document.createElement("li"); li.textContent = c; return li;
+      });
+      $("trace").className = "";
+      $("trace").innerHTML =
+        `<div class="stat"><span>Format</span><span class="pill">${r.format}</span></div>` +
+        `<div class="stat"><span>API calls</span><b>${r.tool_calls.length}</b></div>` +
+        `<div class="stat"><span>Tokens</span><b>${r.total_tokens.toLocaleString()}</b></div>` +
+        `<div class="stat"><span>Time</span><b>${r.seconds}s</b></div>`;
+      const ol = document.createElement("ol");
+      ol.append(...calls);
+      $("trace").append(ol);
+    } catch (e) {
+      $("answer").textContent = "Request failed: " + e;
+    } finally {
+      $("ask").disabled = false;
+    }
+  };
+</script>
+</body>
+</html>

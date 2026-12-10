@@ -1,0 +1,16 @@
+$ uv run --env-file .env python -m harborline_desk "Which of our Lagos-bound containers are at risk of demurrage this week?" brief
+tool   list_shipments(destination_port='NGLOS')
+tool   get_port_conditions(port_code='NGLOS')
+tool   quote_demurrage(port_code='NGLOS', container_type='dry', dwell_days=13)
+tool   quote_demurrage(container_type='dry', port_code='NGLOS', dwell_days=7)
+tool   quote_demurrage(port_code='NGLOS', dwell_days=13, container_type='reefer')
+tool   convert_currency(amount=510, from_currency='USD', to_currency='NGN')
+tool   convert_currency(to_currency='NGN', from_currency='USD', amount=840)
+tool   convert_currency(amount=1860, to_currency='NGN', from_currency='USD')
+trace  {"format": "brief", "total_tokens": 12691, "seconds": 22.3}
+
+**$1,860 (2,730,945 NGN) in demurrage is at risk across three Lagos containers this week.**
+
+* **What is at risk:** Containers HLFU 204417-3, HLFU 311908-1, and HLFU 118230-5 each face 6 days of demurrage ($510 dry, $840 reefer).
+* **Why:** All three have pending customs clearance (a 9-day process) alongside 4-day berth waits and gate congestion following an Apapa scanner outage.
+* **What to do today:** Expedite pending customs lodgments and clearance immediately for Adeyemi Foods, Kanem Pharma, and Obi Textiles to reduce dwell time.

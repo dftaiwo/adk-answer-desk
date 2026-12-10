@@ -1,0 +1,2 @@
+model=gemini-3.8-flash runs=3 per level
+HIGH     median 154.8s  thinking tokens [38231, 19600, 23813]

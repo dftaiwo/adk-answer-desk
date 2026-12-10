@@ -1,0 +1,74 @@
+$ curl -s localhost:8080/ask -H 'Content-Type: application/json' \
+    -d '{"question": "Lagos containers at risk of demurrage this week?", "format": "json"}'
+{
+    "format": "json",
+    "answer": {
+        "as_of": "2026-12-14",
+        "question": "Lagos containers at risk of demurrage this week?",
+        "containers": [
+            {
+                "container_id": "HLFU 204417-3",
+                "customer": "Adeyemi Foods",
+                "port_code": "NGLOS",
+                "eta": "2026-12-15",
+                "expected_dwell_days": 13,
+                "chargeable_days": 6,
+                "exposure_usd": 510.0,
+                "local_currency": "NGN",
+                "exposure_local": 748807.5,
+                "risk": "high"
+            },
+            {
+                "container_id": "HLFU 204452-8",
+                "customer": "Adeyemi Foods",
+                "port_code": "NGLOS",
+                "eta": "2026-12-15",
+                "expected_dwell_days": 7,
+                "chargeable_days": 0,
+                "exposure_usd": 0.0,
+                "local_currency": "NGN",
+                "exposure_local": 0.0,
+                "risk": "none"
+            },
+            {
+                "container_id": "HLFU 311908-1",
+                "customer": "Kanem Pharma",
+                "port_code": "NGLOS",
+                "eta": "2026-12-17",
+                "expected_dwell_days": 13,
+                "chargeable_days": 6,
+                "exposure_usd": 840.0,
+                "local_currency": "NGN",
+                "exposure_local": 1233330.0,
+                "risk": "high"
+            },
+            {
+                "container_id": "HLFU 118230-5",
+                "customer": "Obi Textiles",
+                "port_code": "NGLOS",
+                "eta": "2026-12-17",
+                "expected_dwell_days": 13,
+                "chargeable_days": 6,
+                "exposure_usd": 510.0,
+                "local_currency": "NGN",
+                "exposure_local": 748807.5,
+                "risk": "high"
+            }
+        ],
+        "total_exposure_usd": 1860.0,
+        "summary": "Three out of four containers arriving in Lagos this week face high demurrage risk due to pending customs clearance and port delays, resulting in a total exposure of 1,860 USD."
+    },
+    "answer_html": null,
+    "tool_calls": [
+        "list_shipments(destination_port='NGLOS')",
+        "get_port_conditions(port_code='NGLOS')",
+        "quote_demurrage(port_code='NGLOS', container_type='dry', dwell_days=13)",
+        "quote_demurrage(port_code='NGLOS', container_type='dry', dwell_days=7)",
+        "quote_demurrage(container_type='reefer', dwell_days=13, port_code='NGLOS')",
+        "convert_currency(amount=510, from_currency='USD', to_currency='NGN')",
+        "convert_currency(amount=840, from_currency='USD', to_currency='NGN')",
+        "convert_currency(to_currency='NGN', amount=1860, from_currency='USD')"
+    ],
+    "total_tokens": 12118,
+    "seconds": 29.4
+}

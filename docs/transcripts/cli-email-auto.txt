@@ -1,0 +1,24 @@
+$ uv run --env-file .env python -m harborline_desk "Draft a note to Kanem Pharma about their Lagos container."
+tool   list_shipments(customer='Kanem Pharma', destination_port='NGLOS')
+tool   get_port_conditions(port_code='NGLOS')
+tool   quote_demurrage(port_code='NGLOS', dwell_days=13, container_type='reefer')
+tool   convert_currency(amount=840, from_currency='USD', to_currency='NGN')
+trace  {"format": "email", "total_tokens": 9758, "seconds": 19.9}
+
+Subject: Update regarding your Lagos shipment (Container HLFU 311908-1)
+
+Dear Kanem Pharma Team,
+
+We are writing to share an update on your reefer container (HLFU 311908-1) inbound to Lagos (Apapa). 
+
+Due to port conditions—including a 4-day berth wait and ongoing gate congestion following a recent scanner outage—shipments are currently experiencing delays. Port clearance is taking an estimated 9 days for pending shipments. 
+
+Because of these delays, your container faces an estimated demurrage charge of 840 USD (approximately 1,233,330 NGN). 
+
+To help reduce these charges, we strongly recommend pre-lodging your customs documents. Pre-lodging can reduce clearance time from 9 days down to 3 days, significantly cutting down potential demurrage fees.
+
+Please let us know if you have any questions or need assistance as we monitor your shipment.
+
+Warm regards,
+
+Harborline Operations

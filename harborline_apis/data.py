@@ -1,0 +1,181 @@
+"""Synthetic data for Harborline Freight. Every name here is fictional."""
+
+AS_OF = "2026-12-14"
+
+SHIPMENTS = [
+    {
+        "container_id": "HLFU 204417-3",
+        "container_type": "dry",
+        "customs_docs": "pending",
+        "customer": "Adeyemi Foods",
+        "vessel": "MV Coral Meridian",
+        "origin": "CNSHA",
+        "destination_port": "NGLOS",
+        "eta": "2026-12-15",
+        "cargo": "Food processing equipment",
+        "cargo_value_usd": 184000,
+        "status": "in_transit",
+    },
+    {
+        "container_id": "HLFU 204452-8",
+        "container_type": "dry",
+        "customs_docs": "pre_lodged",
+        "customer": "Adeyemi Foods",
+        "vessel": "MV Coral Meridian",
+        "origin": "CNSHA",
+        "destination_port": "NGLOS",
+        "eta": "2026-12-15",
+        "cargo": "Stainless steel tanks",
+        "cargo_value_usd": 96500,
+        "status": "in_transit",
+    },
+    {
+        "container_id": "HLFU 311908-1",
+        "container_type": "reefer",
+        "customs_docs": "pending",
+        "customer": "Kanem Pharma",
+        "vessel": "MV Atlantic Wren",
+        "origin": "INNSA",
+        "destination_port": "NGLOS",
+        "eta": "2026-12-17",
+        "cargo": "Vaccines and insulin",
+        "cargo_value_usd": 412000,
+        "status": "in_transit",
+    },
+    {
+        "container_id": "HLFU 118230-5",
+        "container_type": "dry",
+        "customs_docs": "pending",
+        "customer": "Obi Textiles",
+        "vessel": "MV Atlantic Wren",
+        "origin": "INNSA",
+        "destination_port": "NGLOS",
+        "eta": "2026-12-17",
+        "cargo": "Cotton yarn",
+        "cargo_value_usd": 38200,
+        "status": "in_transit",
+    },
+    {
+        "container_id": "HLFU 450071-2",
+        "container_type": "dry",
+        "customs_docs": "pending",
+        "customer": "Volta Solar",
+        "vessel": "MV Gulf Heron",
+        "origin": "CNNGB",
+        "destination_port": "GHTEM",
+        "eta": "2026-12-16",
+        "cargo": "Solar panels",
+        "cargo_value_usd": 151000,
+        "status": "in_transit",
+    },
+    {
+        "container_id": "HLFU 450093-9",
+        "container_type": "dry",
+        "customs_docs": "pre_lodged",
+        "customer": "Volta Solar",
+        "vessel": "MV Gulf Heron",
+        "origin": "CNNGB",
+        "destination_port": "GHTEM",
+        "eta": "2026-12-16",
+        "cargo": "Inverters",
+        "cargo_value_usd": 87400,
+        "status": "in_transit",
+    },
+    {
+        "container_id": "HLFU 627114-0",
+        "container_type": "dry",
+        "customs_docs": "pending",
+        "customer": "Rift Coffee Co",
+        "vessel": "MV Indian Lark",
+        "origin": "AEJEA",
+        "destination_port": "KEMBA",
+        "eta": "2026-12-18",
+        "cargo": "Roasting machinery",
+        "cargo_value_usd": 122000,
+        "status": "in_transit",
+    },
+    {
+        "container_id": "HLFU 099876-4",
+        "container_type": "dry",
+        "customs_docs": "pre_lodged",
+        "customer": "Kanem Pharma",
+        "vessel": "MV Coral Meridian",
+        "origin": "CNSHA",
+        "destination_port": "NGLOS",
+        "eta": "2026-12-08",
+        "cargo": "Lab consumables",
+        "cargo_value_usd": 54100,
+        "status": "delivered",
+    },
+]
+
+PORTS = {
+    "NGLOS": {
+        "port_code": "NGLOS",
+        "name": "Lagos (Apapa)",
+        "country": "NG",
+        "currency": "NGN",
+        "berth_wait_days": 4,
+        "customs_clearance_days": {"pre_lodged": 3, "pending": 9},
+        "yard_occupancy_pct": 91,
+        "weather_alerts": [],
+        "notes": "Gate congestion after a scanner outage on 11 Dec.",
+    },
+    "GHTEM": {
+        "port_code": "GHTEM",
+        "name": "Tema",
+        "country": "GH",
+        "currency": "GHS",
+        "berth_wait_days": 1,
+        "customs_clearance_days": {"pre_lodged": 2, "pending": 4},
+        "yard_occupancy_pct": 68,
+        "weather_alerts": [
+            "Harmattan haze: reduced visibility, pilotage slowed"
+        ],
+        "notes": "",
+    },
+    "KEMBA": {
+        "port_code": "KEMBA",
+        "name": "Mombasa",
+        "country": "KE",
+        "currency": "KES",
+        "berth_wait_days": 2,
+        "customs_clearance_days": {"pre_lodged": 2, "pending": 5},
+        "yard_occupancy_pct": 77,
+        "weather_alerts": [],
+        "notes": "",
+    },
+}
+
+# Harborline's contracts start the free-day clock when the vessel arrives.
+# After the free days, a first-tier daily rate applies, then a higher one.
+# Reefers (refrigerated containers) cost more per day.
+DEMURRAGE = {
+    "NGLOS": {
+        "free_days": 7,
+        "tier1_days": 7,
+        "dry": (85, 160),
+        "reefer": (140, 260),
+    },
+    "GHTEM": {
+        "free_days": 7,
+        "tier1_days": 7,
+        "dry": (60, 120),
+        "reefer": (110, 210),
+    },
+    "KEMBA": {
+        "free_days": 5,
+        "tier1_days": 5,
+        "dry": (70, 140),
+        "reefer": (120, 230),
+    },
+}
+
+# Units of each currency per 1 USD.
+FX_PER_USD = {
+    "USD": 1.0,
+    "NGN": 1468.25,
+    "GHS": 15.42,
+    "KES": 129.6,
+    "EUR": 0.912,
+}

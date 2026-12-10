@@ -1,0 +1,12 @@
+$ curl -s "http://127.0.0.1:8100/ports/NGLOS/demurrage/quote?dwell_days=13&container_type=reefer"
+{
+    "port_code": "NGLOS",
+    "container_type": "reefer",
+    "dwell_days": 13,
+    "free_days": 7,
+    "clock_starts": "vessel_arrival",
+    "chargeable_days": 6,
+    "cost_usd": 840,
+    "risk_level": "high",
+    "per_container": true
+}

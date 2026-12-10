@@ -1,0 +1,4 @@
+model=gemini-3.8-flash runs=3 per level
+DEFAULT  median  95.3s  thinking tokens [15748, 13774, 7818]
+LOW      median   2.5s  thinking tokens [0, 0, 0]
+MINIMAL  error: Thinking level MINIMAL is not supported for this model. Please retry with other thinking level.

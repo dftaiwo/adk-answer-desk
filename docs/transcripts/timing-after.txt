@@ -1,0 +1,13 @@
+# Run A (the slowest of five runs after the fixes; writer at LOW still thought 2,400 tokens)
+  2.3s (+ 2.3s) researcher    tokens=1340  thinking=111   ['list_shipments', 'get_port_conditions']
+  7.1s (+ 4.8s) researcher    tokens=2617  thinking=557   ['quote_demurrage', 'quote_demurrage', 'quote_demurrage']
+ 11.1s (+ 3.9s) researcher    tokens=3307  thinking=322   ['convert_currency', 'convert_currency', 'convert_currency', 'convert_currency']
+ 18.3s (+ 7.2s) researcher    tokens=4790  thinking=840   
+ 37.3s (+18.9s) table_writer  tokens=3185  thinking=2400  
+
+# Run B (typical)
+  2.9s (+ 2.9s) researcher    tokens=1295  thinking=74    ['list_shipments', 'get_port_conditions']
+  7.7s (+ 4.8s) researcher    tokens=2540  thinking=525   ['quote_demurrage', 'quote_demurrage', 'quote_demurrage']
+ 12.1s (+ 4.3s) researcher    tokens=3181  thinking=304   ['convert_currency', 'convert_currency', 'convert_currency']
+ 20.0s (+ 7.8s) researcher    tokens=4595  thinking=830   
+ 23.3s (+ 3.3s) table_writer  tokens=797   thinking=0     

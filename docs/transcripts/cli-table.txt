@@ -1,0 +1,19 @@
+$ uv run --env-file .env python -m harborline_desk "Which of our Lagos-bound containers are at risk of demurrage this week?" table
+tool   list_shipments(destination_port='NGLOS')
+tool   get_port_conditions(port_code='NGLOS')
+tool   quote_demurrage(container_type='dry', port_code='NGLOS', dwell_days=13)
+tool   quote_demurrage(container_type='dry', port_code='NGLOS', dwell_days=7)
+tool   quote_demurrage(port_code='NGLOS', container_type='reefer', dwell_days=13)
+tool   convert_currency(from_currency='USD', to_currency='NGN', amount=510)
+tool   convert_currency(amount=840, from_currency='USD', to_currency='NGN')
+tool   convert_currency(amount=1860, to_currency='NGN', from_currency='USD')
+trace  {"format": "table", "total_tokens": 12758, "seconds": 44.4}
+
+| container | customer | port | ETA | expected dwell | chargeable days | exposure (USD) | exposure (local currency) | risk |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| HLFU 311908-1 | Kanem Pharma | NGLOS | 2026-12-17 | 13 | 6 | $840 | 1,233,330.00 NGN | high |
+| HLFU 204417-3 | Adeyemi Foods | NGLOS | 2026-12-15 | 13 | 6 | $510 | 748,807.50 NGN | high |
+| HLFU 118230-5 | Obi Textiles | NGLOS | 2026-12-17 | 13 | 6 | $510 | 748,807.50 NGN | high |
+| HLFU 204452-8 | Adeyemi Foods | NGLOS | 2026-12-15 | 7 | 0 | $0 | 0 NGN | none |
+
+Total demurrage exposure: $1,860 USD | Total local: 2,730,945.00 NGN

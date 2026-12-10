@@ -1,0 +1,17 @@
+# First version of the desk, before two fixes: writers used the model's
+# default thinking level, and the researcher wrote a verbose fact sheet
+# ("[source: ..., as_of: ...]" on every line). Output of an earlier
+# per-step timing script (same columns as scripts/time_steps.py, wider
+# layout), copied verbatim. Question: "Which of our Lagos-bound containers
+# are at risk of demurrage this week?"  format=table
+
+   0.0s (+  0.0) harborline_desk  calls=[] tok=- thoughts=-
+   3.6s (+  3.6) researcher       calls=['list_shipments', 'get_port_conditions'] tok=1288 thoughts=114
+   3.6s (+  0.0) researcher       calls=[] tok=- thoughts=-
+  10.2s (+  6.5) researcher       calls=['quote_demurrage', 'quote_demurrage', 'quote_demurrage'] tok=2801 thoughts=793
+  10.2s (+  0.1) researcher       calls=[] tok=- thoughts=-
+  14.2s (+  3.9) researcher       calls=['convert_currency', 'convert_currency', 'convert_currency'] tok=3402 thoughts=288
+  14.2s (+  0.1) researcher       calls=[] tok=- thoughts=-
+  32.2s (+ 18.0) researcher       calls=[] tok=6531 thoughts=1849
+  32.2s (+  0.0) harborline_desk  calls=[] tok=- thoughts=-
+  77.8s (+ 45.6) table_writer     calls=[] tok=7246 thoughts=5682
