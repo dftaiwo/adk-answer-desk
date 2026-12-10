@@ -1,0 +1,4 @@
+$ uv run pytest
+tests/test_workflow.py .....                                             [100%]
+
+======================= 18 passed, 3 deselected in 0.15s =======================

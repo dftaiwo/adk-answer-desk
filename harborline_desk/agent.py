@@ -6,6 +6,7 @@ The graph:
                                                        --brief--> brief_writer
                                                        --email--> email_writer
                                                        --json---> json_writer
+                                                       --other--> brief_writer
 """
 
 import os
