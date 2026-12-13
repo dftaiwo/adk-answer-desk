@@ -26,6 +26,16 @@ uv run --env-file .env uvicorn service.app:app --port 8080
 uv run --env-file .env adk web .
 ```
 
+## Run it with Docker
+
+```bash
+cp .env.example .env          # add GOOGLE_API_KEY
+docker compose up --build     # the APIs and the desk; open http://localhost:8080
+```
+
+Or open the repo in GitHub Codespaces: add `GOOGLE_API_KEY` as a Codespaces
+secret and the dev container installs everything.
+
 ## Tests
 
 ```bash
@@ -50,3 +60,7 @@ uv run --env-file .env pytest -m live          # real Gemini, ~1 min
 
 Python 3.13, google-adk 2.16.0, google-genai 3.9.0, FastAPI 0.166.0,
 model `gemini-3.8-flash` (override with `HARBORLINE_MODEL`).
+
+## Licence
+
+Apache License 2.0 (see `LICENSE`). Copyright 2026 Femi TAIWO.

@@ -1,0 +1,17 @@
+# Run the whole answer desk with one command:
+#   cp .env.example .env      # add GOOGLE_API_KEY
+#   docker compose up --build
+# then open http://localhost:8080
+services:
+  apis:
+    build: .
+    command: ["uvicorn", "harborline_apis.app:app", "--host", "0.0.0.0", "--port", "8100"]
+  desk:
+    build: .
+    env_file: .env
+    environment:
+      HARBORLINE_API_URL: http://apis:8100
+    ports:
+      - "127.0.0.1:8080:8080"
+    depends_on:
+      - apis

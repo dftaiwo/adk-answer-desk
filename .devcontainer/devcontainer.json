@@ -1,0 +1,12 @@
+{
+  "name": "Harborline answer desk",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "postCreateCommand": "pip install --user uv==0.12.0 && uv sync",
+  "forwardPorts": [8080, 8100],
+  "secrets": {
+    "GOOGLE_API_KEY": {
+      "description": "Gemini API key from https://aistudio.google.com/apikey",
+      "documentationUrl": "https://aistudio.google.com/apikey"
+    }
+  }
+}
