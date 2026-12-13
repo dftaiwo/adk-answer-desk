@@ -14,7 +14,11 @@ from harborline_desk.desk import answer
 pytestmark = [
     pytest.mark.live,
     pytest.mark.skipif(
-        not os.getenv("GOOGLE_API_KEY"), reason="needs GOOGLE_API_KEY"
+        not (
+            os.getenv("GOOGLE_API_KEY")
+            or os.getenv("GOOGLE_GENAI_USE_ENTERPRISE")
+        ),
+        reason="needs GOOGLE_API_KEY or Vertex AI settings",
     ),
 ]
 

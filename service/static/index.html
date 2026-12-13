@@ -76,6 +76,11 @@
   ol { padding-left: 20px; margin: 10px 0 0; font: 11.5px/1.5 ui-monospace,
        Menlo, monospace; color: var(--ink2); }
   ol li { margin-bottom: 5px; overflow-wrap: anywhere; }
+  .banner { background: #fff4e5; color: #7a4a00; padding: 10px 24px; font-size: 14px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+  .examples button { font: inherit; font-size: 12.5px; padding: 4px 10px; border: 1px solid #d7d2c6; background: #faf8f3; border-radius: 14px; cursor: pointer; color: #333; }
+  .fine { font-size: 12.5px; color: #777; margin: 10px 0 0; }
+  .foot { max-width: 1100px; margin: 8px auto 32px; padding: 0 24px; font-size: 12.5px; color: #777; line-height: 1.6; }
 </style>
 </head>
 <body>
@@ -84,10 +89,16 @@
   <h1>Harborline answer desk</h1>
   <span>Fictional company · synthetic data</span>
 </header>
+<div id="banner" class="banner" hidden></div>
 <main>
   <section class="card">
     <label for="q">Question</label>
-    <textarea id="q" rows="2">Which of our Lagos-bound containers are at risk of demurrage this week?</textarea>
+    <div class="examples" id="examples">
+      <button type="button">Which of our Lagos-bound containers are at risk of demurrage this week?</button>
+      <button type="button">Draft a note to Kanem Pharma about their Lagos container.</button>
+      <button type="button">What is the berth wait at Apapa right now?</button>
+    </div>
+    <textarea id="q" rows="2" maxlength="300">Which of our Lagos-bound containers are at risk of demurrage this week?</textarea>
     <div class="row">
       <div class="formats" id="formats">
         <input type="radio" name="f" id="f-auto" value="auto" checked><label for="f-auto">Auto</label>
@@ -99,14 +110,32 @@
       <button id="ask">Ask</button>
     </div>
     <div id="answer" class="muted">Ask a question to see the answer here.</div>
+    <p class="fine" id="left"></p>
   </section>
   <aside class="card">
     <h2>How this was answered</h2>
     <div id="trace" class="muted">Nothing yet.</div>
   </aside>
 </main>
+<footer class="foot">
+  A live demo of <a href="https://notes.dftaiwo.com/adk-natural-language-answer-service/">One question, four APIs, any format</a>
+  · <a href="https://github.com/dftaiwo/adk-answer-desk">code on GitHub</a>
+  · Harborline, its customers and its data are fictional. Questions are sent to Gemini; don't type personal information.
+</footer>
 <script>
   const $ = (id) => document.getElementById(id);
+  for (const b of $("examples").querySelectorAll("button")) {
+    b.onclick = () => { $("q").value = b.textContent; };
+  }
+  fetch("/status").then((r) => r.json()).then((s) => {
+    if (s.limits && !s.open) {
+      $("banner").hidden = false;
+      $("banner").textContent = "The demo has used today's budget and reopens at midnight UTC.";
+      $("ask").disabled = true;
+    } else if (s.limits) {
+      $("left").textContent = `Up to ${s.per_visitor} questions a day per visitor · model ${s.model}`;
+    }
+  }).catch(() => {});
   $("ask").onclick = async () => {
     const format = document.querySelector("input[name=f]:checked").value;
     $("ask").disabled = true;
@@ -119,6 +148,15 @@
         body: JSON.stringify({question: $("q").value, format}),
       });
       const r = await resp.json();
+      if (!resp.ok) {
+        $("answer").className = "muted";
+        $("answer").textContent = typeof r.detail === "string" ? r.detail
+          : "Please ask a question between 3 and 300 characters.";
+        return;
+      }
+      if (r.remaining_today !== null && r.remaining_today !== undefined) {
+        $("left").textContent = `${r.remaining_today} questions left today`;
+      }
       $("answer").className = "done";
       if (typeof r.answer === "object") {
         $("answer").innerHTML = "";
@@ -142,7 +180,8 @@
         `<div class="stat"><span>Format</span><span class="pill">${r.format}</span></div>` +
         `<div class="stat"><span>API calls</span><b>${r.tool_calls.length}</b></div>` +
         `<div class="stat"><span>Tokens</span><b>${r.total_tokens.toLocaleString()}</b></div>` +
-        `<div class="stat"><span>Time</span><b>${r.seconds}s</b></div>`;
+        `<div class="stat"><span>Time</span><b>${r.seconds}s</b></div>` +
+        (r.cost_usd != null ? `<div class="stat"><span>Cost</span><b>$${r.cost_usd.toFixed(4)}</b></div>` : "");
       const ol = document.createElement("ol");
       ol.append(...calls);
       $("trace").append(ol);

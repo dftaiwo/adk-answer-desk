@@ -26,6 +26,7 @@ async def answer(question: str, answer_format: str = "auto") -> dict:
         state={"answer_format": answer_format},
     )
     tool_calls, output, tokens = [], None, 0
+    usage = {"input": 0, "output": 0, "thinking": 0}
     async for event in runner.run_async(
         user_id="ops-desk",
         session_id=session.id,
@@ -35,8 +36,11 @@ async def answer(question: str, answer_format: str = "auto") -> dict:
     ):
         for call in event.get_function_calls():
             tool_calls.append(f"{call.name}({_args(call.args)})")
-        if event.usage_metadata:
-            tokens += event.usage_metadata.total_token_count or 0
+        if meta := event.usage_metadata:
+            tokens += meta.total_token_count or 0
+            usage["input"] += meta.prompt_token_count or 0
+            usage["output"] += meta.candidates_token_count or 0
+            usage["thinking"] += meta.thoughts_token_count or 0
         if _is_workflow_output(event):
             output = event.output
             if output is None:  # an LlmAgent's text reply is the output
@@ -49,6 +53,7 @@ async def answer(question: str, answer_format: str = "auto") -> dict:
         "answer": output,
         "tool_calls": tool_calls,
         "total_tokens": tokens,
+        "usage": usage,
         "seconds": round(time.perf_counter() - started, 1),
     }
 
